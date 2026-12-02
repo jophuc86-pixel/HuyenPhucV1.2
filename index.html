@@ -1,27 +1,3 @@
-
-Model 3:57 PM
-ThinkingThoughts
-Expand to view model thoughts
-
-Dưới đây là phiên bản nâng cấp hoàn chỉnh của ứng dụng **HUYỀN PHÚC**, tích hợp đầy đủ cả **Kho dữ liệu Kinh Dịch (RAG + Quản trị + JSON + Firebase Firestore)**, **Lưu lịch sử lập quẻ bất biến**, **Đối chiếu thực tế từng nhận định + Phân tích sau đối chiếu**, và **Thống kê luận quẻ + Xuất CSV/JSON**, đồng thời **bảo toàn 100%** thuật toán lập quẻ giờ–phút và hệ thống luận giải hiện có.
-
-### Các nâng cấp trọng tâm đã tích hợp:
-1. **Giao diện thống nhất 6 mục chính (+ Kiểm thử):**
-   - `1. Lập quẻ` &rarr; `2. Luận giải` &rarr; `3. Kho dữ liệu Kinh Dịch` &rarr; `4. Lịch sử lập quẻ` &rarr; `5. Đối chiếu thực tế` &rarr; `6. Thống kê luận quẻ` &rarr; `Kiểm thử`.
-2. **Kho dữ liệu Kinh Dịch có cấu trúc (64 quẻ) & Cơ chế RAG:**
-   - Khởi tạo đầy đủ cấu trúc cho cả 64 quẻ (Số Văn Vương, Hán Việt, Chữ Hán, Thượng/Hạ quái, Cấu trúc 6 hào Sơ&rarr;Thượng, Tượng quẻ, Thoán từ, Thoán truyện, Đại Tượng, 6 Hào từ, 6 Tiểu Tượng), mỗi phần tách rõ: *Nguyên văn Hán, Phiên âm, Bản dịch, Nguồn, Tác giả/Người dịch, Phiên bản, Trạng thái kiểm chứng*.
-   - **Không tự sáng tác kinh văn còn thiếu:** Phần nào chưa có trong kho sẽ hiển thị đúng thông báo **`"Chưa có dữ liệu kinh văn đã xác minh"`**.
-   - Khu vực quản trị **Kho dữ liệu Kinh Dịch**: tìm kiếm, lọc quẻ còn thiếu, xem/sửa từng quẻ (có **Khóa bảo vệ kinh văn gốc** để tránh ghi đè ngoài ý muốn), **Nhập/Xuất JSON**, và **Kết nối Firebase Firestore** (lưu/tải trực tiếp lên Firestore khi bạn nhập `firebaseConfig`, đồng thời tự động lưu cục bộ bằng `localStorage`).
-   - **Cơ chế RAG khi luận giải:** Chỉ truy xuất đúng 3 quẻ (Chính, Hỗ, Biến) và đúng hào động của Quẻ Chính, hiển thị gói ngữ cảnh RAG đã trích xuất và dẫn nguồn cụ thể cho từng nhận định.
-3. **Hồ sơ bất biến, Đối chiếu thực tế & Thống kê khoa học:**
-   - Lưu cố định kết quả lập quẻ và luận giải ban đầu kèm phiên bản (`engineVersion`, `methodologyVersion`); không tự động sửa hồ sơ cũ khi nâng cấp phương pháp.
-   - Chọn mốc nhắc đối chiếu (1, 3, 7, 30, 90 ngày hoặc tự chọn ngày).
-   - **Ghi nhận kết quả thực tế (A–E)** và **đối chiếu độc lập từng nhận định** (`Đúng / Một phần / Sai / Chưa xác định`, kèm đánh dấu nếu nhận định quá chung chung).
-   - Nút **Phân tích đối chiếu** tách bạch 3 phần: *Sự kiện người dùng xác nhận* – *Nhận định ban đầu (đóng băng)* – *Phân tích sau đối chiếu* (thẳng thắn thừa nhận nếu không phù hợp, không cố gò ép theo hướng quẻ luôn đúng).
-   - **Thống kê luận quẻ:** Bộ lọc đa chiều, chỉ tính tỷ lệ trên các mẫu/nhận định đã đủ dữ liệu kiểm chứng, loại trừ nhận định quá chung chung, cảnh báo cỡ mẫu nhỏ, và xuất dữ liệu đối chiếu ra **CSV** / **JSON**.
-
-Bạn lưu mã nguồn dưới đây thành `index.html` (hoặc dán thẳng vào file `index.html` trên GitHub để cập nhật link):
-
 ```html
 <!DOCTYPE html>
 <html lang="vi">
