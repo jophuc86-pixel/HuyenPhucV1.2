@@ -174,12 +174,14 @@ tr:last-child td{border-bottom:none;}
 <div class="card"><div class="card-title"><span>Bảng tra cứu 64 quẻ Kinh Dịch Văn Vương</span><input id="search-64" class="search-input" type="text" placeholder="Tìm theo số, tên quẻ, thượng/hạ quái..." /></div><div class="table-wrap"><table><thead><tr><th>Số Văn Vương</th><th>Tên quẻ</th><th>Chữ Hán</th><th>Thượng quái (4–6)</th><th>Hạ quái (1–3)</th><th>Kinh văn chi tiết</th><th>Mẫu 6 hào (Sơ &rarr; Thượng)</th></tr></thead><tbody id="hex64-table-body"></tbody></table></div></div>
 </section>
 <section id="tab-scripture" class="tab-panel">
-<div class="card"><h2 class="card-title">Cơ sở dữ liệu Kinh Văn đã kiểm chứng</h2><p style="margin-top:0;font-size:0.92rem;color:var(--text-muted);">Ứng dụng <strong>không tự sáng tác</strong> kinh văn. Hiện tích hợp sẵn nguyên văn Hán – Hán Việt – Dịch nghĩa đã kiểm chứng cho các quẻ nền tảng và đủ hồ sơ cấu trúc 64 quẻ. Bạn có thể nạp thêm JSON kinh văn tại đây.</p><div id="scripture-coverage" class="test-summary"></div><div class="btn-row"><button type="button" id="btn-export-scripture-template" class="btn btn-secondary">Tải mẫu JSON Kinh Văn</button><label class="btn" style="cursor:pointer;">Nạp thêm Kinh Văn (.JSON)<input type="file" id="input-import-scripture" accept=".json,application/json" style="display:none;" /></label></div><div id="import-status" style="margin-top:10px;font-size:0.88rem;"></div></div>
+<div class="card"><h2 class="card-title">Cơ sở dữ liệu Kinh Văn đã kiểm chứng</h2><p style="margin-top:0;font-size:0.92rem;color:var(--text-muted);">Ứng dụng <strong>không tự sáng tác</strong> kinh văn. Tự động nạp <code>kinh-van-1.js</code> &amp; <code>kinh-van-2.js</code> (64 quẻ từ tài liệu <em>Kinh Dịch ứng dụng – Tiny Planet</em>) nếu có trong cùng thư mục, kết hợp nguyên văn Hán – Hán Việt – Dịch nghĩa đã kiểm chứng. Bạn cũng có thể nạp tệp JSON trực tiếp tại đây.</p><div id="scripture-coverage" class="test-summary"></div><div class="btn-row"><button type="button" id="btn-export-scripture-template" class="btn btn-secondary">Tải mẫu JSON Kinh Văn</button><label class="btn" style="cursor:pointer;">Nạp thêm Kinh Văn (.JSON)<input type="file" id="input-import-scripture" accept=".json,application/json" style="display:none;" /></label></div><div id="import-status" style="margin-top:10px;font-size:0.88rem;"></div></div>
 </section>
 <section id="tab-tests" class="tab-panel">
 <div class="card"><div class="card-title"><span>Bộ kiểm thử tự động (Lập quẻ 64 quẻ &amp; Hệ thống Luận giải)</span><button type="button" id="btn-run-tests" class="btn btn-primary">Chạy lại kiểm thử</button></div><p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">Kiểm tra 8 quái đơn, 64 quẻ Văn Vương, các trường hợp hào động, bắt lỗi cấu trúc, tính bất biến dữ liệu khi luận giải, 5 lĩnh vực và tính nhất quán.</p><div id="test-summary" class="test-summary"></div><div id="test-log" class="test-log"></div></div>
 </section>
 </div>
+<script src="./kinh-van-1.js"></script>
+<script src="./kinh-van-2.js"></script>
 <script>
 "use strict";
 const TRIGRAMS=Object.freeze({
@@ -310,6 +312,29 @@ let VERIFIED_SCRIPTURE_DB={
 63:{source:DEFAULT_SOURCE,tuanTu:{han:"既濟，亨小，利貞。初吉終亂。",hv:"Ký Tế, hanh tiểu, lợi trinh. Sơ cát chung loạn.",dich:"Quẻ Ký Tế: Hanh thông việc nhỏ, lợi giữ chính bền. Ban đầu tốt, về sau dễ sinh rối loạn nếu chủ quan.",giaiThich:"Lúc ổn định lại tiềm ẩn nguy cơ lơi lỏng."},tuanTruyen:{han:"既濟亨，小者亨也...終止則亂，其道窮也。",hv:"Ký Tế hanh...",dich:"Các hào ngay chính đúng vị; cuối cùng dừng lại tự mãn thì sinh loạn.",giaiThich:"Đã xong dễ mất cảnh giác."},daiTuong:{han:"水在火上，既濟；君子以思患而豫防之。",hv:"Thủy tại hỏa thượng, Ký Tế...",dich:"Nước trên lửa là Ký Tế; nghĩ đến hoạn nạn để phòng bị từ trước.",giaiThich:"Dự phòng rủi ro ngay lúc yên ổn."},lines:{1:{haoTu:{han:"初九，曳其輪，濡其尾，無咎。",hv:"Sơ cửu: Duệ kỳ luân, nhu kỳ vĩ, vô cữu.",dich:"Hào Chín đầu: Kéo giữ bánh xe lại, thận trọng kìm đà bước đầu, không lỗi.",giaiThich:"Hãm phanh thận trọng tránh rủi ro."},tieuTuong:{han:"曳其輪，義無咎也。",hv:"Duệ kỳ luân...",dich:"Xét lẽ không có lỗi.",giaiThich:"Thận trọng bước khởi đầu."}},2:{haoTu:{han:"六二，婦喪其茀，勿逐，七日得。",hv:"Lục nhị: Phụ táng kỳ phất...",dich:"Hào Sáu hai: Trở ngại tạm thời; chớ vội đuổi theo, qua một chu kỳ tự lấy lại được.",giaiThich:"Đừng phản ứng nóng vội."},tieuTuong:{han:"七日得，以中道也。",hv:"Thất nhật đắc...",dich:"Lấy lại được nhờ giữ đạo trung.",giaiThich:"Giữ cân bằng vượt trắc trở."}},3:{haoTu:{han:"九三，高宗伐鬼方，三年克之，小人勿用。",hv:"Cửu tam: Cao Tông phạt Quỷ Phương...",dich:"Hào Chín ba: Đánh phương Quỷ ba năm mới thắng; việc lâu dài không dùng kẻ tiểu nhân.",giaiThich:"Đòi hỏi thời gian dài và cộng sự tin cậy."},tieuTuong:{han:"三年克之，憊也。",hv:"Tam niên khắc chi...",dich:"Mệt nhọc hao sức.",giaiThich:"Cân nhắc chi phí và sức bền."}},4:{haoTu:{han:"六四，繻有衣袽，終日戒。",hv:"Lục tứ: Nhu hữu y như, chung nhật giới.",dich:"Hào Sáu bốn: Có áo đẹp vẫn chuẩn bị sẵn giẻ cũ vá thuyền, suốt ngày cảnh giác.",giaiThich:"Luôn có phương án dự phòng sự cố."},tieuTuong:{han:"終日戒，有所疑也。",hv:"Chung nhật giới...",dich:"Suốt ngày cảnh giác vì có điều cần phòng.",giaiThich:"Tỉnh táo phòng xa."}},5:{haoTu:{han:"九五，東鄰殺牛，不如西鄰之禴祭，實受其福。",hv:"Cửu ngũ: Đông lân sát ngưu...",dich:"Hào Chín năm: Giết bò tế linh đình không bằng tế thanh đạm mà thành tâm, thực sự nhận phúc.",giaiThich:"Thực chất và lòng thành hơn phô trương."},tieuTuong:{han:"東鄰殺牛，不如西鄰之時也...",hv:"Đông lân sát ngưu...",dich:"Hợp thời và thành tâm mang phúc thật.",giaiThich:"Hành xử đúng thời thực chất."}},6:{haoTu:{han:"上六，濡其首，厲。",hv:"Thượng lục: Nhu kỳ thủ, lệ.",dich:"Hào Sáu trên: Bị ướt ngập đầu, nguy hiểm.",giaiThich:"Chủ quan cuối chặng dễ bị nhấn chìm."},tieuTuong:{han:"濡其首厲，何可久也。",hv:"Nhu kỳ thủ lệ...",dich:"Nguy hiểm sao kéo dài mãi được.",giaiThich:"Chấn chỉnh ngay lập tức."}}}},
 64:{source:DEFAULT_SOURCE,tuanTu:{han:"未濟，亨。小狐汔濟，濡其尾，無攸利。",hv:"Vị Tế, hanh. Tiểu hồ hật tế, nhu kỳ vĩ, vô du lợi.",dich:"Quẻ Vị Tế: Có cơ hội hanh thông. Nhưng cáo nhỏ gần sang hết sông để ướt đuôi thì không lợi.",giaiThich:"Việc chưa xong vẫn có tiềm năng, hấp tấp bước cuối sẽ hỏng."},tuanTruyen:{han:"未濟亨，柔得中也...雖不當位，剛柔應也。",hv:"Vị Tế hanh...",dich:"Hào nhu đắc trung nên có cơ hanh; tuy 6 hào thất vị nhưng cương nhu vẫn ứng hợp.",giaiThich:"Sự phối hợp vẫn mở lối hoàn thành."},daiTuong:{han:"火在水上，未濟；君子以慎辨物居方。",hv:"Hỏa tại thủy thượng, Vị Tế...",dich:"Lửa trên nước là Vị Tế; cẩn thận phân biệt từng sự vật và đặt đúng vị trí.",giaiThich:"Phân loại rạch ròi, đặt đúng người đúng chỗ."},lines:{1:{haoTu:{han:"初六，濡其尾，吝。",hv:"Sơ lục: Nhu kỳ vĩ, lận.",dich:"Hào Sáu đầu: Bị ướt đuôi, đáng tiếc.",giaiThich:"Mới khởi bước đã hấp tấp thiếu lượng sức."},tieuTuong:{han:"濡其尾，亦不知極也。",hv:"Nhu kỳ vĩ...",dich:"Không tự biết giới hạn sức mình.",giaiThich:"Đánh giá năng lực trước khi tiến."}},2:{haoTu:{han:"九二，曳其輪，貞吉。",hv:"Cửu nhị: Duệ kỳ luân, trinh cát.",dich:"Hào Chín hai: Kéo giữ bánh xe lại (tiết chế tốc độ), giữ chính thì tốt.",giaiThich:"Chậm lại giữ chắc phương hướng."},tieuTuong:{han:"九二貞吉，中以行正也。",hv:"Cửu nhị trinh cát...",dich:"Lấy đức trung thi hành điều ngay chính.",giaiThich:"Kiềm chế đúng lúc."}},3:{haoTu:{han:"六三，未濟，征凶，利涉大川。",hv:"Lục tam: Vị Tế, chinh hung, lợi thiệp đại xuyên.",dich:"Hào Sáu ba: Chưa qua sông mà liều tiến một mình thì hung; có trợ lực hợp sức thì vượt được.",giaiThich:"Đơn độc rủi ro cao; cần phối hợp người có lực."},tieuTuong:{han:"未濟征凶，位不當也。",hv:"Vị Tế chinh hung...",dich:"Tiến hung vì vị trí chưa tương xứng.",giaiThich:"Không tự đẩy vào thế quá sức."}},4:{haoTu:{han:"九四，貞吉，悔亡，震用伐鬼方，三年有賞于大國。",hv:"Cửu tứ: Trinh cát, hối vong...",dich:"Hào Chín bốn: Giữ chính tốt, dốc chí kiên trì nỗ lực dài hạn sẽ có thành tựu lớn.",giaiThich:"Kiên trì mục tiêu dài hạn."},tieuTuong:{han:"貞吉悔亡，志行也。",hv:"Trinh cát hối vong...",dich:"Chí hướng đã thi hành được.",giaiThich:"Kiên trì tạo thành quả."}},5:{haoTu:{han:"六五，貞吉，無悔，君子之光，有孚，吉。",hv:"Lục ngũ: Trinh cát, vô hối, quân tử chi quang, hữu phu, cát.",dich:"Hào Sáu năm: Giữ chính tốt, ánh sáng đức độ và lòng thành tin cậy, tốt lành.",giaiThich:"Chính trực và chữ Tín quy tụ mọi người."},tieuTuong:{han:"君子之光，其暉吉也。",hv:"Quân tử chi quang...",dich:"Vầng sáng đức độ tỏa ra tốt lành.",giaiThich:"Uy tín chân thật tạo sức hút."}},6:{haoTu:{han:"上九，有孚于飲酒，無咎，濡其首，有孚失是。",hv:"Thượng cửu: Hữu phu vu ẩm tửu...",dich:"Hào Chín trên: Thư giãn chờ thời không lỗi; nhưng sa đà mất kiểm soát phút cuối sẽ mất đúng đắn.",giaiThich:"Không buông thả phút chót."},tieuTuong:{han:"飲酒濡首，亦不知節也。",hv:"Ẩm tửu nhu thủ...",dich:"Không biết tiết chế chừng mực.",giaiThich:"Giữ chừng mực cuối chu kỳ."}}}}
 };
+
+function mergeTinyPlanetPart(partObj){
+if(!partObj||typeof partObj!=="object")return 0;
+let merged=0;
+for(const[k,tp]of Object.entries(partObj)){
+const num=Number(k);
+if(!Number.isInteger(num)||num<1||num>64||!tp)continue;
+const existing=VERIFIED_SCRIPTURE_DB[num];
+if(existing){
+if(tp.sub&&!existing.sub)existing.sub=tp.sub;
+if(tp.tuong&&!existing.tuongDoc)existing.tuongDoc=tp.tuong;
+if(tp.tuanTu&&!existing.tuanTu)existing.tuanTu=tp.tuanTu;
+if(tp.lines){existing.lines=existing.lines||{};for(let i=1;i<=6;i++){if(tp.lines[i]&&!existing.lines[i])existing.lines[i]={haoTu:tp.lines[i]};else if(tp.lines[i]&&existing.lines[i]&&existing.lines[i].haoTu&&!existing.lines[i].haoTu.tinyDich)existing.lines[i].haoTu.tinyDich=tp.lines[i].dich;}}
+}else{
+const lines={};
+if(tp.lines){for(let i=1;i<=6;i++){if(tp.lines[i])lines[i]={haoTu:{han:"",hv:tp.lines[i].hv||"",dich:tp.lines[i].dich||"",giaiThich:tp.lines[i].giaiThich||""}};}}
+VERIFIED_SCRIPTURE_DB[num]={source:tp.source||"Tài liệu Kinh Dịch ứng dụng – Tiny Planet",sub:tp.sub||"",tuongDoc:tp.tuong||"",tuanTu:tp.tuanTu?{han:"",hv:tp.tuanTu.hv||"",dich:tp.tuanTu.dich||"",giaiThich:tp.tuanTu.giaiThich||""}:null,lines};
+}
+merged++;
+}
+return merged;
+}
+
 const DOMAINS=Object.freeze([
 {id:"cong_viec",name:"Công việc",desc:"Tác nghiệp hiện tại, môi trường, đồng nghiệp/cấp trên, chuyển việc, kết quả đầu việc.",samples:["Tôi có nên tiếp tục công việc hiện tại hay chuẩn bị chuyển việc?","Dự án đang làm hiện tại có vướng mắc gì với đồng nghiệp hoặc cấp trên không?"]},
 {id:"tinh_cam",name:"Tình cảm – Yêu đương",desc:"Trạng thái quan hệ, kết nối hai người, trở ngại, tái hợp hoặc gặp gỡ, xu hướng.",samples:["Mối quan hệ hiện tại giữa hai người đang có xu hướng tiến triển hay xa cách?","Người ấy có khả năng chủ động liên lạc lại trong thời gian tới không?"]},
@@ -508,9 +533,6 @@ return {title:"Luận giải chuyên biệt lĩnh vực TÀI CHÍNH",items:[
 ]};
 }
 
-/* ============================================================
- * PHẦN TỔNG QUAN DỄ HIỂU – LẬP LUẬN SÂU 9 BƯỚC & KHÓA NGỮ CẢNH
- * ============================================================ */
 const HARMONIOUS_HEX_SET=new Set([1,2,8,11,13,14,15,16,17,19,24,30,31,32,35,37,40,42,45,46,48,50,53,55,57,58,61,63]);
 const FRICTION_HEX_SET=new Set([6,12,23,28,29,33,36,38,39,43,47,54]);
 const DECLINE_HEX_SET=new Set([12,23,33,36,39,47,59]);
@@ -533,44 +555,16 @@ return String(raw)
 .replace(/năng lượng dương thuần khiết/gi,"đà chủ động rất mạnh").replace(/tính âm thuần hậu/gi,"tính chất điềm đạm, chắc chắn")
 .replace(/tiết giảm kỳ vọng phô trương/gi,"bớt đặt kỳ vọng hình thức").replace(/cư xử nhún nhường/gi,"giữ thái độ mềm mỏng")
 .replace(/\bhãy kiên nhẫn\b/gi,"cần giữ nhịp chờ đúng điều kiện chín muồi").replace(/\bkiên nhẫn\b/gi,"chờ đúng thời điểm cần thiết")
-.replace(/\bchừng mực\b/gi,"vừa đủ với thực tế")
-.replace(/\s{2,}/g," ").trim();
+.replace(/\bchừng mực\b/gi,"vừa đủ với thực tế").replace(/\s{2,}/g," ").trim();
 }
 function lowerFirst(s){return s?s.charAt(0).toLowerCase()+s.slice(1):"";}
 function stripEndDot(s){return String(s||"").replace(/[.。\s]+$/,"");}
 
 function contextualizeHexMeaning(hexNum,hexCore,domainId){
 const map={
-tinh_cam:{
-27:"mức độ quan tâm, chăm sóc và sự đầu tư cảm xúc thực tế để giữ quan hệ khỏi khô cạn",
-19:"sự chủ động tiến gần và tiếp xúc trực tiếp giữa hai người",
-31:"sự rung động và đồng cảm tự nhiên, nhưng cần xem có giữ được lâu dài hay chỉ nhất thời",
-53:"sự gắn kết đi chậm từng bước, cần thời gian thử thách mới thành bền",
-23:"sự nguội lạnh, giảm quan tâm và cảm giác tình cảm bị bào mòn dần",
-12:"trạng thái khép kín, hai bên khó tìm được tiếng nói chung ở thời điểm này",
-33:"xu hướng lùi ra giữ khoảng cách để tránh va chạm hoặc tổn thương thêm",
-38:"sự khác biệt về cách nghĩ và kỳ vọng khiến hai người dễ hiểu lầm nhau",
-44:"sự thu hút hoặc kết nối đến khá bất ngờ nhưng nền tảng gắn bó chưa chắc",
-54:"một bên đang ở thế lép vế hoặc kỳ vọng nhiều hơn phần thực tế mối quan hệ đáp lại",
-13:"vẫn giữ được sự cởi mở, nói chuyện hòa nhã như bạn bè nhưng chưa chắc đã là tình cảm yêu đương sâu",
-58:"không khí trò chuyện còn vui vẻ, dễ chịu nhưng mới dừng ở bề mặt giao tiếp chứ chưa chứng minh cam kết",
-59:"sự gắn kết có dấu hiệu lỏng ra hoặc phân tán sự chú ý sang việc khác",
-37:"nề nếp gắn bó, giữ sự ấm áp và trách nhiệm rõ ràng với nhau",
-61:"sự tin cậy đến từ việc nói đi đôi với làm, không cần phô trương"
-},
-gia_dao:{
-37:"vai trò, trách nhiệm và nề nếp sinh hoạt giữa các thành viên đang giữ được khung ổn định",
-11:"không khí gia đình hài hòa, trên dưới dễ nói chuyện và hỗ trợ nhau",
-38:"các thành viên đang nhìn khác nhau về cùng một chuyện nên dễ cấn trong sinh hoạt",
-18:"những việc tồn đọng lâu ngày trong nhà cần người đứng ra dọn dẹp và thu xếp lại",
-28:"gánh nặng trách nhiệm hoặc tài chính đang dồn lên vai người trụ cột khá nhiều"
-},
-tai_chinh:{
-23:"dấu hiệu hao hụt vốn hoặc thu nhập giảm nếu không chặn chi kịp thời",
-41:"việc phải cắt bớt những khoản chi chưa thiết yếu để giữ phần gốc an toàn",
-42:"cơ hội tăng thu đến từ việc hợp tác hoặc mở rộng đúng kênh đang có lực",
-47:"dòng tiền bị kẹt tạm thời, khó xoay nguồn hỗ trợ bên ngoài ngay lúc này"
-}
+tinh_cam:{27:"mức độ quan tâm, chăm sóc và sự đầu tư cảm xúc thực tế để giữ quan hệ khỏi khô cạn",19:"sự chủ động tiến gần và tiếp xúc trực tiếp giữa hai người",31:"sự rung động và đồng cảm tự nhiên, nhưng cần xem có giữ được lâu dài hay chỉ nhất thời",53:"sự gắn kết đi chậm từng bước, cần thời gian thử thách mới thành bền",23:"sự nguội lạnh, giảm quan tâm và cảm giác tình cảm bị bào mòn dần",12:"trạng thái khép kín, hai bên khó tìm được tiếng nói chung ở thời điểm này",33:"xu hướng lùi ra giữ khoảng cách để tránh va chạm hoặc tổn thương thêm",38:"sự khác biệt về cách nghĩ và kỳ vọng khiến hai người dễ hiểu lầm nhau",44:"sự thu hút hoặc kết nối đến khá bất ngờ nhưng nền tảng gắn bó chưa chắc",54:"một bên đang ở thế lép vế hoặc kỳ vọng nhiều hơn phần thực tế mối quan hệ đáp lại",13:"vẫn giữ được sự cởi mở, nói chuyện hòa nhã như bạn bè nhưng chưa chắc đã là tình cảm yêu đương sâu",58:"không khí trò chuyện còn vui vẻ, dễ chịu nhưng mới dừng ở bề mặt giao tiếp chứ chưa chứng minh cam kết",59:"sự gắn kết có dấu hiệu lỏng ra hoặc phân tán sự chú ý sang việc khác",37:"nề nếp gắn bó, giữ sự ấm áp và trách nhiệm rõ ràng với nhau",61:"sự tin cậy đến từ việc nói đi đôi với làm, không cần phô trương"},
+gia_dao:{37:"vai trò, trách nhiệm và nề nếp sinh hoạt giữa các thành viên đang giữ được khung ổn định",11:"không khí gia đình hài hòa, trên dưới dễ nói chuyện và hỗ trợ nhau",38:"các thành viên đang nhìn khác nhau về cùng một chuyện nên dễ cấn trong sinh hoạt",18:"những việc tồn đọng lâu ngày trong nhà cần người đứng ra dọn dẹp và thu xếp lại",28:"gánh nặng trách nhiệm hoặc tài chính đang dồn lên vai người trụ cột khá nhiều"},
+tai_chinh:{23:"dấu hiệu hao hụt vốn hoặc thu nhập giảm nếu không chặn chi kịp thời",41:"việc phải cắt bớt những khoản chi chưa thiết yếu để giữ phần gốc an toàn",42:"cơ hội tăng thu đến từ việc hợp tác hoặc mở rộng đúng kênh đang có lực",47:"dòng tiền bị kẹt tạm thời, khó xoay nguồn hỗ trợ bên ngoài ngay lúc này"}
 };
 if(map[domainId]&&map[domainId][hexNum])return map[domainId][hexNum];
 return lowerFirst(stripEndDot(toPlainLifeText(hexCore[0])));
@@ -613,41 +607,37 @@ if(code==="noi_tac_dong_ngoai")return "bạn đang ở thế muốn tự mình x
 return "cách làm của bạn và phản hồi từ đồng nghiệp/môi trường đang tương đồng nhau";
 }
 
+function summarizeLineVerdictPlain(movingLineScript,linePos){
+const where=linePos.movingLineNum<=3?"ở cách chuẩn bị, tâm thế và khâu tự xoay xở của chính bạn":"ở khâu tương tác với hoàn cảnh bên ngoài hoặc người nắm quyền quyết định";
+const standing=linePos.dacVi?(linePos.hasUng?"vị thế có chỗ đứng rõ và vẫn có sự đáp ứng từ phía bên kia":"lập trường đúng nhưng đang phải tự gánh việc là chính, ít người đỡ thay"):(linePos.hasUng?"tuy có điểm nối với bên ngoài, chỗ đứng lúc này còn hơi chênh vênh nếu đẩy quá gấp":"vị thế lẫn sự hỗ trợ từ xung quanh đều chưa thật sự thuận");
+if(movingLineScript&&movingLineScript.haoTu){
+if(movingLineScript.haoTu.giaiThich)return `Điểm then chốt nằm ở bước hiện tại (hào ${linePos.movingLineNum}): ${lowerFirst(stripEndDot(toPlainLifeText(movingLineScript.haoTu.giaiThich)))}`;
+const d=(movingLineScript.haoTu.dich||"").toLowerCase();
+let signal="đòi hỏi giữ thái độ chừng mực và xử lý cẩn trọng";
+if(/(xấu|hung|bị họa|tổn thất|thất bại|cùng quẫn)/.test(d))signal="cảnh báo nếu cố đi tiếp hoặc làm quá sức lúc này sẽ dễ gặp rủi ro, hao tổn";
+else if(/(nguy|ân hận|hối tiếc|xấu hổ|chê cười|lo sợ)/.test(d))signal="nhắc có điểm dễ vướng sai sót hoặc tiếc nuối nếu hành xử thiếu kiềm chế";
+else if(/(rất tốt|đại cát|tốt lành|hanh thông|không có lỗi|không lỗi|có lợi|tốt)/.test(d))signal="cho thấy hướng xử lý đúng đắn ở bước này vẫn mang lại kết quả thuận và tránh được lỗi";
+return `Điểm then chốt tại bước hiện tại (hào ${linePos.movingLineNum}, ${where}): tín hiệu hào ${signal}, trong khi thực tế ${standing}`;
+}
+return `Vấn đề lúc này tập trung ${where} (hào ${linePos.movingLineNum}): ${standing}`;
+}
+
 function buildPracticalOverviewProse(chuData,hoData,bienData,chuCore,hoCore,bienCore,linePos,qContext,dynamics,domainObj,movingLineScript){
 const qLow=qContext.raw.toLowerCase();
 const effectiveCtx=qContext.flags.askMedical?"y_te":qContext.flags.askStudy?"hoc_tap":qContext.flags.askSocialRelation?"quan_he_xa_hoi":domainObj.id;
 const isHarmonious=HARMONIOUS_HEX_SET.has(chuData.hex.num),isFriction=FRICTION_HEX_SET.has(chuData.hex.num);
-const chuTheme=contextualizeHexMeaning(chuData.hex.num,chuCore,effectiveCtx);
-const chuAdvantage=lowerFirst(stripEndDot(toPlainLifeText(chuCore[2])));
-const chuObstacle=lowerFirst(stripEndDot(toPlainLifeText(chuCore[4])));
-const chuRisk=lowerFirst(stripEndDot(toPlainLifeText(chuCore[3])));
-const chuAdvice=lowerFirst(stripEndDot(toPlainLifeText(chuCore[5])));
-const hoTheme=contextualizeHexMeaning(hoData.hex.num,hoCore,effectiveCtx);
-const hoObstacle=lowerFirst(stripEndDot(toPlainLifeText(hoCore[4])));
-const bienTheme=contextualizeHexMeaning(bienData.hex.num,bienCore,effectiveCtx);
-const bienRisk=lowerFirst(stripEndDot(toPlainLifeText(bienCore[3])));
-const bienAdvice=lowerFirst(stripEndDot(toPlainLifeText(bienCore[5])));
+const chuTheme=contextualizeHexMeaning(chuData.hex.num,chuCore,effectiveCtx),chuAdvantage=lowerFirst(stripEndDot(toPlainLifeText(chuCore[2])));
+const chuObstacle=lowerFirst(stripEndDot(toPlainLifeText(chuCore[4]))),chuRisk=lowerFirst(stripEndDot(toPlainLifeText(chuCore[3]))),chuAdvice=lowerFirst(stripEndDot(toPlainLifeText(chuCore[5])));
+const hoTheme=contextualizeHexMeaning(hoData.hex.num,hoCore,effectiveCtx),hoObstacle=lowerFirst(stripEndDot(toPlainLifeText(hoCore[4])));
+const bienTheme=contextualizeHexMeaning(bienData.hex.num,bienCore,effectiveCtx),bienRisk=lowerFirst(stripEndDot(toPlainLifeText(bienCore[3]))),bienAdvice=lowerFirst(stripEndDot(toPlainLifeText(bienCore[5])));
 const interactionPlain=describeInteractionInLife(chuData.upper.element,chuData.lower.element,effectiveCtx);
-
-const chuProf=dynamics.chuProf,hoProf=dynamics.hoProf,bienProf=dynamics.bienProf;
-const isSameHex=chuData.hex.num===bienData.hex.num;
+const chuProf=dynamics.chuProf,hoProf=dynamics.hoProf,bienProf=dynamics.bienProf,isSameHex=chuData.hex.num===bienData.hex.num;
 const bienIsDecline=DECLINE_HEX_SET.has(bienData.hex.num)||bienProf.score<0;
 const bienIsWorse=(chuProf.score>=0&&bienProf.score<0)||FRICTION_HEX_SET.has(bienData.hex.num);
 const bienIsBetter=chuProf.score<0&&bienProf.score>0;
 const hoAddsValue=Math.abs(chuProf.score-hoProf.score)>=0.8||(isHarmonious&&FRICTION_HEX_SET.has(hoData.hex.num))||(isFriction&&HARMONIOUS_HEX_SET.has(hoData.hex.num));
+const lineInsight=summarizeLineVerdictPlain(movingLineScript,linePos);
 
-// Bước 3: Nội dung hào động thực chất (ưu tiên Hào từ + Tiểu Tượng nếu có)
-let lineInsight="";
-if(movingLineScript&&movingLineScript.haoTu){
-const hMeaning=lowerFirst(stripEndDot(toPlainLifeText(movingLineScript.haoTu.giaiThich)));
-lineInsight=`Điểm then chốt nằm ở bước hiện tại (hào ${linePos.movingLineNum}): ${hMeaning}`;
-}else{
-const where=linePos.movingLineNum<=3?"ở cách chuẩn bị, tâm thế và khâu tự xoay xở của chính bạn":"ở khâu tương tác với hoàn cảnh bên ngoài hoặc người nắm quyền quyết định";
-const standing=linePos.dacVi?(linePos.hasUng?"vị thế có chỗ đứng rõ và vẫn có sự đáp ứng từ phía bên kia":"lập trường đúng nhưng đang phải tự gánh việc là chính, ít người đỡ thay"):(linePos.hasUng?"tuy có điểm nối với bên ngoài, chỗ đứng lúc này còn hơi chênh vênh nếu đẩy quá gấp":"vị thế lẫn sự hỗ trợ từ xung quanh đều chưa thật sự thuận");
-lineInsight=`Vấn đề lúc này tập trung ${where} (hào ${linePos.movingLineNum}): ${standing}`;
-}
-
-// ĐOẠN 1: Trả lời trực diện câu hỏi + Tình thế Quẻ Chủ theo đúng lĩnh vực
 let p1="";
 if(effectiveCtx==="y_te"){
 p1=`Lưu ý trước: quẻ Kinh Dịch không dùng để chẩn đoán bệnh lý hay thay thế thăm khám y tế chuyên môn. Ở góc độ nhịp sinh hoạt và sức chịu đựng, quẻ ${chuData.hex.name} cho thấy trạng thái hiện tại là ${chuTheme}, trong đó ${interactionPlain}.`;
@@ -667,17 +657,11 @@ p1+=` Trong thực tế, ${interactionPlain}.`;
 }else if(effectiveCtx==="tinh_cam"){
 const limitNote=qContext.flags.askOtherPerson?"Cần phân biệt rõ: quẻ không chứng minh suy nghĩ riêng tư trong lòng người kia, nhưng phản ánh rất thẳng trạng thái tương tác giữa hai người lúc này. ":"";
 const surfaceOnly=SOCIAL_SURFACE_HEX_SET.has(chuData.hex.num);
-if(qContext.flags.askReconcile&&(isFriction||bienIsDecline)){
-p1=`${limitNote}Với câu hỏi về khả năng nối lại, quẻ ${chuData.hex.name} chưa cho thấy căn cứ rõ ràng cho việc tái hợp thuận lợi: hiện trạng đang là ${chuTheme} và ${interactionPlain}.`;
-}else if(surfaceOnly&&linePos.hasUng){
-p1=`${limitNote}Qua quẻ ${chuData.hex.name}, giữa hai người vẫn còn sự cởi mở và nói chuyện được với nhau, nhưng cần tỉnh táo: còn liên lạc hoặc giữ thái độ hòa nhã chưa đồng nghĩa với muốn tiến tới hay cam kết tình cảm sâu sắc. Hiện tại ${interactionPlain}.`;
-}else if(isHarmonious&&linePos.hasUng){
-p1=`${limitNote}Qua quẻ ${chuData.hex.name}, mối quan hệ vẫn giữ được độ gần và sự đáp ứng lẫn nhau; về bản chất là ${chuTheme}, và ${interactionPlain}.`;
-}else if(isFriction||(!linePos.hasUng&&chuProf.score<=0)){
-p1=`${limitNote}Qua quẻ ${chuData.hex.name}, sự kết nối giữa hai người đang nguội đi hoặc có khoảng cách rõ rệt (${chuTheme}); ${interactionPlain}.`;
-}else{
-p1=`${limitNote}Ở thế quẻ ${chuData.hex.name}, mối quan hệ đang chững lại ở mức thăm dò thực tế (${chuTheme}); ${interactionPlain}.`;
-}
+if(qContext.flags.askReconcile&&(isFriction||bienIsDecline))p1=`${limitNote}Với câu hỏi về khả năng nối lại, quẻ ${chuData.hex.name} chưa cho thấy căn cứ rõ ràng cho việc tái hợp thuận lợi: hiện trạng đang là ${chuTheme} và ${interactionPlain}.`;
+else if(surfaceOnly&&linePos.hasUng)p1=`${limitNote}Qua quẻ ${chuData.hex.name}, giữa hai người vẫn còn sự cởi mở và nói chuyện được với nhau, nhưng cần tỉnh táo: còn liên lạc hoặc giữ thái độ hòa nhã chưa đồng nghĩa với muốn tiến tới hay cam kết tình cảm sâu sắc. Hiện tại ${interactionPlain}.`;
+else if(isHarmonious&&linePos.hasUng)p1=`${limitNote}Qua quẻ ${chuData.hex.name}, mối quan hệ vẫn giữ được độ gần và sự đáp ứng lẫn nhau; về bản chất là ${chuTheme}, và ${interactionPlain}.`;
+else if(isFriction||(!linePos.hasUng&&chuProf.score<=0))p1=`${limitNote}Qua quẻ ${chuData.hex.name}, sự kết nối giữa hai người đang nguội đi hoặc có khoảng cách rõ rệt (${chuTheme}); ${interactionPlain}.`;
+else p1=`${limitNote}Ở thế quẻ ${chuData.hex.name}, mối quan hệ đang chững lại ở mức thăm dò thực tế (${chuTheme}); ${interactionPlain}.`;
 }else if(effectiveCtx==="gia_dao"){
 const asksConflict=/(mâu thuẫn|cãi|bất hòa|xung đột|căng thẳng|chia rẽ|ly hôn|ly thân)/.test(qLow);
 if(isHarmonious&&!asksConflict)p1=`Qua quẻ ${chuData.hex.name}, nếp sinh hoạt và quan hệ trong gia đình hiện vẫn giữ được sự ổn định, chưa có dấu hiệu rạn nứt hay xung đột lớn. Xét trong đời sống hằng ngày, ${interactionPlain}.`;
@@ -698,7 +682,6 @@ p1=dynamics.overallVerdict==="thuan_co_kiem_soat"?`Tại nơi làm việc hiện
 }
 if(qContext.flags.askHexMeaning)p1+=` (Hiểu theo tình huống đời thường, tên quẻ ${chuData.hex.name} chỉ trạng thái ${chuTheme}).`;
 
-// ĐOẠN 2: Hào động + Lớp nền Quẻ Hỗ (chỉ đưa khi có giá trị) + Xu hướng thật Quẻ Biến (Bước 3, 4, 5, 6)
 const partsP2=[`${lineInsight}.`];
 if(hoAddsValue){
 if(isHarmonious&&FRICTION_HEX_SET.has(hoData.hex.num))partsP2.push(`Nhìn bên ngoài tình hình có vẻ trôi chảy, nhưng lớp nền bên trong (quẻ Hỗ ${hoData.hex.name}) lại âm ỉ điểm cấn về ${hoObstacle} — đây mới là lý do khiến bạn thấy không yên hoàn toàn.`);
@@ -706,55 +689,33 @@ else if(isFriction&&HARMONIOUS_HEX_SET.has(hoData.hex.num))partsP2.push(`Dù b�
 else partsP2.push(`Ẩn sau bề mặt, lớp diễn biến bên trong đang chi phối theo hướng ${hoTheme}, dễ kéo trục trặc ở khâu ${hoObstacle}.`);
 }
 if(!isSameHex){
-if(chuProf.score>0&&bienIsWorse){
-partsP2.push(`Đáng lưu ý ở xu hướng chuyển đổi (quẻ Biến ${bienData.hex.name}): đà thuận hiện tại không tự giữ mãi được mà có chiều chững lại hoặc suy giảm nếu để xảy ra ${bienRisk}. Hai lớp quẻ nhắc rõ: lúc đang thuận lại càng phải giữ kỷ luật chặt.`);
-}else if(chuProf.score<0&&bienProf.score>0){
-partsP2.push(`Về hướng chuyển đổi (quẻ Biến ${bienData.hex.name}), tình thế không kẹt cứng mãi mà có lối mở dần sang ${bienTheme} — với điều kiện bắt buộc là bạn giải quyết được điểm nghẽn hiện tại chứ không tự nhiên mà đổi.`);
-}else if(bienIsDecline){
-partsP2.push(`Xu hướng chuyển tiếp (quẻ Biến ${bienData.hex.name}) vẫn đi theo chiều thu hẹp hoặc chậm lại (${bienTheme}); biến động lúc này không đồng nghĩa với tiến triển ngay.`);
-}else{
-partsP2.push(`Hướng chuyển dịch tiếp theo (quẻ Biến ${bienData.hex.name}) nghiêng về ${bienTheme}, giữ được đà ổn định nếu bạn xử lý gọn vướng mắc ${chuObstacle}.`);
-}
+if(chuProf.score>0&&bienIsWorse)partsP2.push(`Đáng lưu ý ở xu hướng chuyển đổi (quẻ Biến ${bienData.hex.name}): đà thuận hiện tại không tự giữ mãi được mà có chiều chững lại hoặc suy giảm nếu để xảy ra ${bienRisk}. Hai lớp quẻ nhắc rõ: lúc đang thuận lại càng phải giữ kỷ luật chặt.`);
+else if(chuProf.score<0&&bienProf.score>0)partsP2.push(`Về hướng chuyển đổi (quẻ Biến ${bienData.hex.name}), tình thế không kẹt cứng mãi mà có lối mở dần sang ${bienTheme} — với điều kiện bắt buộc là bạn giải quyết được điểm nghẽn hiện tại chứ không tự nhiên mà đổi.`);
+else if(bienIsDecline)partsP2.push(`Xu hướng chuyển tiếp (quẻ Biến ${bienData.hex.name}) vẫn đi theo chiều thu hẹp hoặc chậm lại (${bienTheme}); biến động lúc này không đồng nghĩa với tiến triển ngay.`);
+else partsP2.push(`Hướng chuyển dịch tiếp theo (quẻ Biến ${bienData.hex.name}) nghiêng về ${bienTheme}, giữ được đà ổn định nếu bạn xử lý gọn vướng mắc ${chuObstacle}.`);
 }else{
 partsP2.push(`Diễn biến sắp tới chưa thay đổi cục diện ngay mà vẫn xoay quanh chính nút thắt ${chuObstacle}.`);
 }
-const p2=partsP2.join(" ");
 
-// ĐOẠN 3: Lời khuyên xuất phát trực tiếp từ kết luận & giới hạn (Bước 7, 8, 9)
 let p3="";
-if(effectiveCtx==="y_te"){
-p3=`Lời khuyên thiết thực nhất là ưu tiên đi thăm khám hoặc tham vấn bác sĩ chuyên môn để có kết luận chính xác, đồng thời ${chuAdvice} trong nhịp sinh hoạt hằng ngày.`;
-}else if(effectiveCtx==="tinh_cam"){
-if(isFriction||bienIsDecline){
-p3=`Trong tình thế tương tác đang nguội hoặc lệch nhịp như hiện nay, bạn không nên đầu tư thêm kỳ vọng một chiều hay ép đối phương trả lời ngay. Cách xử lý tỉnh táo nhất là tạm dừng thúc đẩy, ${chuAdvice} để xem thực tế phía kia có chủ động bước lại gần hay không.`;
-}else if(SOCIAL_SURFACE_HEX_SET.has(chuData.hex.num)||!linePos.dacVi){
-p3=`Vì mối quan hệ mới dừng ở mức tiếp xúc được chứ chưa đủ độ ổn định cam kết, bạn nên quan sát hành động thực tế của đối phương qua thời gian thay vì tự suy đoán tình cảm. Trước mắt hãy ${chuAdvice} và tránh ${chuRisk}.`;
-}else{
-p3=`Khi hai bên vẫn còn độ mở trao đổi, bạn có thể chủ động giữ liên lạc nhẹ nhàng, nói rõ thiện ý trong từng việc cụ thể để kiểm chứng sự đáp ứng thật, đồng thời ${chuAdvice} và tránh ${chuRisk}.`;
-}
-}else if(effectiveCtx==="gia_dao"){
-p3=`Để giữ ổn định trong nhà, điều nên làm ngay là ${chuAdvice}; nếu có việc chưa thống nhất giữa các thành viên thì chọn lúc bình tĩnh phân rõ vai trò và trách nhiệm từng người, tránh ${chuRisk}.`;
-}else if(effectiveCtx==="tai_chinh"){
-if(isFriction||bienIsDecline)p3=`Với dấu hiệu hao hụt hoặc kẹt dòng tiền này, ưu tiên số một là giữ tiền mặt an toàn, rà soát để cắt các khoản chi hoặc khoản rót vốn chưa chắc chắn, đồng thời ${chuAdvice}.`;
-else p3=`Dù có cơ hội cải thiện thu nhập, không nên xem đó là lợi nhuận chắc chắn. Bạn cần ${chuAdvice}, tránh ${chuRisk}, và chuẩn bị sẵn phương án dự phòng theo hướng ${bienAdvice}.`;
-}else if(effectiveCtx==="quan_he_xa_hoi"){
-p3=`Trong giao thiệp hoặc hợp tác sắp tới, điều cần làm là ${chuAdvice}, giữ ranh giới quyền lợi và trách nhiệm minh bạch ngay từ đầu để tránh vướng vào ${chuRisk}.`;
-}else if(effectiveCtx==="hoc_tap"){
-p3=`Hướng thực tế lúc này là ${chuAdvice}, tập trung bù vào phần kiến thức hoặc kỹ năng còn yếu (${chuObstacle}) thay vì học dàn trải, và tránh ${chuRisk}.`;
-}else if(effectiveCtx==="cong_danh"){
-p3=`Để đường dài không bị hụt hơi khi nhận vai trò mới, bạn cần chuẩn bị chắc phần năng lực còn thiếu (${chuAdvice}), đồng thời tính trước cho bước chuyển tiếp theo hướng ${bienAdvice} và tránh ${chuRisk}.`;
-}else{
-if(chuProf.score>0&&(hoAddsValue||!linePos.dacVi))p3=`Công việc có cơ hội nhưng phần nền bên dưới chưa thật sự vững; trước khi nhận thêm việc lớn hoặc chuyển bước mới, bạn cần ${chuAdvice}, xử lý gọn ${chuObstacle} và tránh ${chuRisk}.`;
-else p3=`Hướng xử lý sát thực tế cho công việc lúc này là ${chuAdvice}; ở giai đoạn tiếp theo chú trọng thêm ${bienAdvice}, và tránh sa vào ${chuRisk}.`;
-}
+if(effectiveCtx==="y_te")p3=`Lời khuyên thiết thực nhất là ưu tiên đi thăm khám hoặc tham vấn bác sĩ chuyên môn để có kết luận chính xác, đồng thời ${chuAdvice} trong nhịp sinh hoạt hằng ngày.`;
+else if(effectiveCtx==="tinh_cam"){
+if(isFriction||bienIsDecline)p3=`Trong tình thế tương tác đang nguội hoặc lệch nhịp như hiện nay, bạn không nên đầu tư thêm kỳ vọng một chiều hay ép đối phương trả lời ngay. Cách xử lý tỉnh táo nhất là tạm dừng thúc đẩy, ${chuAdvice} để xem thực tế phía kia có chủ động bước lại gần hay không.`;
+else if(SOCIAL_SURFACE_HEX_SET.has(chuData.hex.num)||!linePos.dacVi)p3=`Vì mối quan hệ mới dừng ở mức tiếp xúc được chứ chưa đủ độ ổn định cam kết, bạn nên quan sát hành động thực tế của đối phương qua thời gian thay vì tự suy đoán tình cảm. Trước mắt hãy ${chuAdvice} và tránh ${chuRisk}.`;
+else p3=`Khi hai bên vẫn còn độ mở trao đổi, bạn có thể chủ động giữ liên lạc nhẹ nhàng, nói rõ thiện ý trong từng việc cụ thể để kiểm chứng sự đáp ứng thật, đồng thời ${chuAdvice} và tránh ${chuRisk}.`;
+}else if(effectiveCtx==="gia_dao")p3=`Để giữ ổn định trong nhà, điều nên làm ngay là ${chuAdvice}; nếu có việc chưa thống nhất giữa các thành viên thì chọn lúc bình tĩnh phân rõ vai trò và trách nhiệm từng người, tránh ${chuRisk}.`;
+else if(effectiveCtx==="tai_chinh")p3=(isFriction||bienIsDecline)?`Với dấu hiệu hao hụt hoặc kẹt dòng tiền này, ưu tiên số một là giữ tiền mặt an toàn, rà soát để cắt các khoản chi hoặc khoản rót vốn chưa chắc chắn, đồng thời ${chuAdvice}.`:`Dù có cơ hội cải thiện thu nhập, không nên xem đó là lợi nhuận chắc chắn. Bạn cần ${chuAdvice}, tránh ${chuRisk}, và chuẩn bị sẵn phương án dự phòng theo hướng ${bienAdvice}.`;
+else if(effectiveCtx==="quan_he_xa_hoi")p3=`Trong giao thiệp hoặc hợp tác sắp tới, điều cần làm là ${chuAdvice}, giữ ranh giới quyền lợi và trách nhiệm minh bạch ngay từ đầu để tránh vướng vào ${chuRisk}.`;
+else if(effectiveCtx==="hoc_tap")p3=`Hướng thực tế lúc này là ${chuAdvice}, tập trung bù vào phần kiến thức hoặc kỹ năng còn yếu (${chuObstacle}) thay vì học dàn trải, và tránh ${chuRisk}.`;
+else if(effectiveCtx==="cong_danh")p3=`Để đường dài không bị hụt hơi khi nhận vai trò mới, bạn cần chuẩn bị chắc phần năng lực còn thiếu (${chuAdvice}), đồng thời tính trước cho bước chuyển tiếp theo hướng ${bienAdvice} và tránh ${chuRisk}.`;
+else p3=(chuProf.score>0&&(hoAddsValue||!linePos.dacVi))?`Công việc có cơ hội nhưng phần nền bên dưới chưa thật sự vững; trước khi nhận thêm việc lớn hoặc chuyển bước mới, bạn cần ${chuAdvice}, xử lý gọn ${chuObstacle} và tránh ${chuRisk}.`:`Hướng xử lý sát thực tế cho công việc lúc này là ${chuAdvice}; ở giai đoạn tiếp theo chú trọng thêm ${bienAdvice}, và tránh sa vào ${chuRisk}.`;
 
-return [p1,p2,p3];
+return [p1,partsP2.join(" "),p3];
 }
 
 function runInterpretationQualityCheck(interp){
 const banned=["Hãy kiên nhẫn và chờ đợi.","Mọi việc sẽ dần sáng tỏ.","Hãy giữ thái độ cân bằng.","Cần tin tưởng vào bản thân.","Có cả thuận lợi và khó khăn.","Kết quả còn tùy thuộc vào nhiều yếu tố.","khai mở nhận thức","phục hồi sinh khí","quy tụ tâm điểm","cân bằng năng lượng","chuyển hóa nội lực","tan rã băng giá","vũ trụ đang gửi thông điệp","còn tình cảm nhưng đang dè dặt","hãy chủ động nhưng chừng mực","hãy kiểm chứng dữ kiện","hãy lắng nghe bản thân"];
-const proseText=(interp.overviewProse||[]).join(" ");
-const combined=[interp.directConclusion,interp.synthesis.unifiedConclusion,proseText,...interp.domainApp.items.map(i=>i.text),...interp.overview.map(o=>o.a)].join(" ");
+const proseText=(interp.overviewProse||[]).join(" "),combined=[interp.directConclusion,interp.synthesis.unifiedConclusion,proseText,...interp.domainApp.items.map(i=>i.text),...interp.overview.map(o=>o.a)].join(" ");
 const checks=[
 {label:"1. Trả lời đúng câu hỏi",pass:Boolean(interp.directConclusion&&interp.meta.question)},
 {label:"2. Phân tích đúng lĩnh vực",pass:interp.domainApp&&interp.domainApp.items.length>=5},
@@ -796,23 +757,16 @@ bienSummary:`Quẻ Biến ${bienData.hex.name} (#${bienData.hex.num}) phản án
 unifiedConclusion:`Tổng hợp Chính (${chuData.hex.name}) – Hỗ (${hoData.hex.name}) – Hào động (${linePos.label}) – Biến (${bienData.hex.name}) cho câu hỏi "${q}" (${domainObj.name}): hiện trạng mang tính "${chuCore[0].toLowerCase()}", bên dưới vận hành mạch "${hoCore[0].toLowerCase()}", và hướng chuyển về "${bienCore[0].toLowerCase()}". Trọng tâm hành động là ${chuCore[5]} đồng thời chặn trước rủi ro: ${chuCore[3].toLowerCase()}`
 };
 const overview=[
-{q:"1. Nhận định chính",a:overviewProse[0]||"",basis:""},
-{q:"2. Tình hình hiện tại",a:overviewProse[1]||"",basis:""},
-{q:"3. Điểm cần lưu ý",a:overviewProse[1]||"",basis:""},
-{q:"4. Xu hướng sắp tới",a:overviewProse[1]||"",basis:""},
-{q:"5. Hướng ứng xử thực tế",a:overviewProse[2]||"",basis:""},
-{q:"6. Điều cần tránh",a:overviewProse[2]||"",basis:""},
+{q:"1. Nhận định chính",a:overviewProse[0]||"",basis:""},{q:"2. Tình hình hiện tại",a:overviewProse[1]||"",basis:""},
+{q:"3. Điểm cần lưu ý",a:overviewProse[1]||"",basis:""},{q:"4. Xu hướng sắp tới",a:overviewProse[1]||"",basis:""},
+{q:"5. Hướng ứng xử thực tế",a:overviewProse[2]||"",basis:""},{q:"6. Điều cần tránh",a:overviewProse[2]||"",basis:""},
 {q:"7. Kết luận chung",a:synthesis.unifiedConclusion,basis:""}
 ];
 const interpObj={
-needsClarification:false,
-meta:{question:q,domain:domainObj,timestampText:`${document.getElementById("input-date").value||""} ${String(divineResult.input.A).padStart(2,"0")}:${String(divineResult.input.B).padStart(2,"0")}`.trim()},
-qContext,dynamics,directConclusion,
-inputLock:{chu:chuData,ho:hoData,bien:bienData,movingLine:movingLineNum},
-chinh:{core:chuCore,scripture:chuScript,relation:chuRelation},
-haoDong:{pos:linePos,scripture:movingLineScript,source:chuScript?chuScript.source:null,coreAdvice:chuCore,bienCore},
-ho:{core:hoCore,scripture:hoScript,relation:hoRelation},
-bien:{core:bienCore,scripture:bienScript,relation:bienRelation},
+needsClarification:false,meta:{question:q,domain:domainObj,timestampText:`${document.getElementById("input-date").value||""} ${String(divineResult.input.A).padStart(2,"0")}:${String(divineResult.input.B).padStart(2,"0")}`.trim()},
+qContext,dynamics,directConclusion,inputLock:{chu:chuData,ho:hoData,bien:bienData,movingLine:movingLineNum},
+chinh:{core:chuCore,scripture:chuScript,relation:chuRelation},haoDong:{pos:linePos,scripture:movingLineScript,source:chuScript?chuScript.source:null,coreAdvice:chuCore,bienCore},
+ho:{core:hoCore,scripture:hoScript,relation:hoRelation},bien:{core:bienCore,scripture:bienScript,relation:bienRelation},
 practicalActions,synthesis,domainApp,overviewProse,overview
 };
 interpObj.qualityAudit=runInterpretationQualityCheck(interpObj);
@@ -822,18 +776,22 @@ return interpObj;
 function formatSimpleBold(text){return escapeHtml(text).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");}
 function renderScriptureLayers(title,item,source,missingMessage,relevanceNote){
 if(!item)return `<h4>${title}</h4><div class="layer-box missing"><span class="layer-label">Thông báo minh bạch CSDL kinh văn</span><br />${escapeHtml(missingMessage)}</div>`;
-return `<h4>${title}</h4><div class="layer-box scripture"><span class="layer-label">1. Nguyên văn chữ Hán &amp; Phiên âm Hán Việt</span><br /><div class="han-quote">${escapeHtml(item.han)}</div><div><em>Phiên âm:</em> ${escapeHtml(item.hv)}</div><div class="source-note">Nguồn kiểm chứng: ${escapeHtml(source||DEFAULT_SOURCE)}</div></div><div class="layer-box meaning"><span class="layer-label">2. Bản dịch tiếng Việt</span><br />${escapeHtml(item.dich)}</div><div class="layer-box symbol"><span class="layer-label">3. Giải thích kinh văn &amp; căn cứ áp dụng</span><br />${escapeHtml(item.giaiThich)}${relevanceNote?`<br /><strong>Căn cứ đối chiếu câu hỏi:</strong> ${escapeHtml(relevanceNote)}`:""}</div>`;
+const hanBlock=item.han?`<div class="han-quote">${escapeHtml(item.han)}</div>`:"";
+const expBlock=item.giaiThich?`<div class="layer-box symbol"><span class="layer-label">3. Giải thích kinh văn &amp; căn cứ áp dụng</span><br />${escapeHtml(item.giaiThich)}${relevanceNote?`<br /><strong>Căn cứ đối chiếu câu hỏi:</strong> ${escapeHtml(relevanceNote)}`:""}</div>`:(relevanceNote?`<div class="layer-box symbol"><span class="layer-label">3. Đối chiếu câu hỏi</span><br />${escapeHtml(relevanceNote)}</div>`:"");
+return `<h4>${title}</h4><div class="layer-box scripture"><span class="layer-label">1. Nguyên văn &amp; Phiên âm Hán Việt</span><br />${hanBlock}<div><em>Phiên âm:</em> ${escapeHtml(item.hv)}</div><div class="source-note">Nguồn kiểm chứng: ${escapeHtml(source||DEFAULT_SOURCE)}</div></div><div class="layer-box meaning"><span class="layer-label">2. Bản dịch tiếng Việt</span><br />${escapeHtml(item.dich)}</div>${expBlock}`;
 }
 function renderDeepInterpretation(interp){
 const {inputLock,chinh,haoDong,ho,bien,synthesis,domainApp,meta,qContext,dynamics,directConclusion,practicalActions,qualityAudit}=interp;
 const chu=inputLock.chu,hoData=inputLock.ho,bienData=inputLock.bien;
 const missingNotice=(hex,part)=>`Quẻ #${hex.num} ${hex.name} (${hex.han}) hiện chưa có nguyên văn ${part} đã kiểm chứng trong CSDL cục bộ. Hệ thống không tự sáng tác kinh văn; phần phân tích căn cứ theo cấu trúc Thượng/Hạ quái và biểu tượng Kinh Dịch chuẩn của quẻ.`;
+const docMetaHtml=(chinh.scripture&&(chinh.scripture.sub||chinh.scripture.tuongDoc))?`<div class="layer-box meaning"><span class="layer-label">Điềm quẻ &amp; Tượng (Tài liệu Tiny Planet)</span><br />${chinh.scripture.sub?`<strong>Điềm quẻ:</strong> ${escapeHtml(chinh.scripture.sub)}<br />`:""}${chinh.scripture.tuongDoc?`<strong>Tượng:</strong> ${escapeHtml(chinh.scripture.tuongDoc)}`:""}</div>`:"";
 return `
 <div class="interp-block"><h3>1. Kết luận trực tiếp cho câu hỏi</h3>
 <div class="layer-box apply"><span class="layer-label">Trả lời thẳng vào mục tiêu câu hỏi &bull; Lĩnh vực ${escapeHtml(meta.domain.name)}</span><br />${formatSimpleBold(directConclusion)}</div>
 <div class="two-col"><div class="mini-card"><strong>Câu hỏi:</strong> ${escapeHtml(meta.question)}<br /><strong>Mục tiêu nhận diện:</strong> ${escapeHtml(qContext.goalLabel)}<br /><strong>Trọng tâm:</strong> ${escapeHtml(qContext.subjectFocus)}</div><div class="mini-card"><strong>Dữ liệu lập quẻ khóa cứng (Huyền Phúc):</strong><br />Chính: #${chu.hex.num} ${chu.hex.name} (${chu.upper.name}/${chu.lower.name})<br />Hỗ: #${hoData.hex.num} ${hoData.hex.name} (${hoData.upper.name}/${hoData.lower.name})<br />Biến: #${bienData.hex.num} ${bienData.hex.name} &bull; Động: ${LINE_LABELS[inputLock.movingLine-1]} (${haoDong.pos.polarity})</div></div>
 <div class="layer-box meaning"><span class="layer-label">Trọng số &amp; Đối chiếu mâu thuẫn Chính – Hỗ – Biến</span><br />${formatSimpleBold(dynamics.weightRule)}<br />${dynamics.conflicts.map(c=>`&bull; ${formatSimpleBold(c)}`).join("<br />")}</div></div>
 <div class="interp-block"><h3>2. Tình trạng hiện tại &ndash; Quẻ Chính: #${chu.hex.num} ${chu.hex.name} (${chu.hex.han})</h3>
+${docMetaHtml}
 <div class="layer-box symbol"><span class="layer-label">Cấu trúc Thượng quái – Hạ quái &amp; Ngũ hành</span><br /><strong>Thượng quái (Hào 4–6):</strong> ${chu.upper.symbol} ${chu.upper.name} (${chu.upper.tuong}, hành <strong>${chu.upper.element}</strong>) &ndash; ${chu.upper.duc}.<br /><strong>Hạ quái (Hào 1–3):</strong> ${chu.lower.symbol} ${chu.lower.name} (${chu.lower.tuong}, hành <strong>${chu.lower.element}</strong>) &ndash; ${chu.lower.duc}.<br /><strong>Quan hệ Ngũ hành:</strong> ${escapeHtml(chinh.relation)}<br /><strong>Ý nghĩa trong bối cảnh câu hỏi:</strong> Hình tượng "${chinh.core[1]}" tạo nên trục chính "${chinh.core[0]}".</div>
 <div class="two-col"><div class="mini-card"><strong>Điểm thuận lợi cụ thể:</strong> ${escapeHtml(chinh.core[2])}</div><div class="mini-card"><strong>Trở ngại cốt lõi:</strong> ${escapeHtml(chinh.core[4])}</div><div class="mini-card"><strong>Rủi ro cần phòng:</strong> ${escapeHtml(chinh.core[3])}</div><div class="mini-card"><strong>Phương thức xử lý nền:</strong> ${escapeHtml(chinh.core[5])}</div></div></div>
 <div class="interp-block"><h3>3. Điểm then chốt &ndash; Hào Động: ${haoDong.pos.label} (${haoDong.pos.polarity})</h3>
@@ -971,13 +929,14 @@ document.getElementById("trigram-table-body").innerHTML=Object.values(TRIGRAMS).
 const q=filterText.trim().toLowerCase();
 const filtered=KING_WEN_64.filter(h=>!q||String(h.num)===q||h.name.toLowerCase().includes(q)||TRIGRAMS[h.upper].name.toLowerCase().includes(q)||TRIGRAMS[h.lower].name.toLowerCase().includes(q));
 document.getElementById("hex64-table-body").innerHTML=filtered.map(h=>{
-const u=TRIGRAMS[h.upper],l=TRIGRAMS[h.lower],hasFull=Boolean(VERIFIED_SCRIPTURE_DB[h.num]);
-return `<tr><td><strong>#${h.num}</strong></td><td><strong>${h.name}</strong></td><td>${h.han}</td><td>${u.symbol} ${u.name} (${u.id})</td><td>${l.symbol} ${l.name} (${l.id})</td><td>${hasFull?'<span class="pill-pass">Đủ Thoán/Tượng/6 Hào</span>':'<span class="tag">Cấu trúc &amp; Tượng quái</span>'}</td><td style="font-size:0.83rem;">${h.pattern.split("").map(b=>(b==="1"?"Dương":"Âm")).join(" - ")}</td></tr>`;
+const u=TRIGRAMS[h.upper],l=TRIGRAMS[h.lower],s=VERIFIED_SCRIPTURE_DB[h.num];
+const badge=s?(s.tuanTruyen?'<span class="pill-pass">Kinh văn + Tiny Planet</span>':'<span class="pill-pass">Thoán/6 Hào (Tiny Planet)</span>'):'<span class="tag">Cấu trúc &amp; Tượng quái</span>';
+return `<tr><td><strong>#${h.num}</strong></td><td><strong>${h.name}</strong></td><td>${h.han}</td><td>${u.symbol} ${u.name} (${u.id})</td><td>${l.symbol} ${l.name} (${l.id})</td><td>${badge}</td><td style="font-size:0.83rem;">${h.pattern.split("").map(b=>(b==="1"?"Dương":"Âm")).join(" - ")}</td></tr>`;
 }).join("");
 }
 function renderScriptureCoverage(){
 const fullCount=Object.keys(VERIFIED_SCRIPTURE_DB).length;
-document.getElementById("scripture-coverage").innerHTML=`<div class="test-stat pass">Hồ sơ cấu trúc &amp; tượng 64 quẻ: 64/64</div><div class="test-stat">Kinh văn đầy đủ kiểm chứng: ${fullCount}/64 quẻ</div><div class="test-stat">Quẻ có sẵn nguyên văn: #${Object.keys(VERIFIED_SCRIPTURE_DB).sort((a,b)=>a-b).join(", #")}</div>`;
+document.getElementById("scripture-coverage").innerHTML=`<div class="test-stat pass">Hồ sơ cấu trúc &amp; tượng 64 quẻ: 64/64</div><div class="test-stat ${fullCount===64?"pass":""}">Kinh văn kiểm chứng đã nạp: ${fullCount}/64 quẻ</div><div class="test-stat">Nguồn dữ liệu: #${Object.keys(VERIFIED_SCRIPTURE_DB).sort((a,b)=>a-b).join(", #")}</div>`;
 }
 function runTestSuite(){
 const results=[],assert=(name,fn)=>{try{results.push({name,pass:true,detail:fn()||"Đạt"});}catch(err){results.push({name,pass:false,detail:err.message});}};
@@ -1027,9 +986,9 @@ const res=calculateHuyenPhuc(9,15);
 if(!generateInterpretation(res,"","tai_chinh").needsClarification||!generateInterpretation(res,"tốt hay xấu","tai_chinh").needsClarification)throw new Error("Không chặn câu hỏi mơ hồ!");
 return "Đã yêu cầu làm rõ trước khi luận";
 });
-assert("Kiểm tra tính minh bạch kinh văn (không tự sáng tác khi chưa có trong CSDL)",()=>{
+assert("Kiểm tra tính minh bạch kinh văn (không tự sáng tác phần chưa có trong CSDL)",()=>{
 const res=calculateHuyenPhuc(2,4),interp=generateInterpretation(res,"Dự án hợp tác mới này có thuận lợi không?","cong_viec");
-if(interp.chinh.scripture!==null||!renderDeepInterpretation(interp).includes("chưa có nguyên văn"))throw new Error("Lỗi minh bạch kinh văn!");
+if(!renderDeepInterpretation(interp).includes("chưa có nguyên văn"))throw new Error("Thiếu thông báo minh bạch khi thiếu kinh văn!");
 return "Thông báo minh bạch, không tự bịa kinh văn";
 });
 assert("Kiểm tra tính nhất quán giữa Chuyên sâu và Tổng quan Dễ hiểu",()=>{
@@ -1048,6 +1007,8 @@ document.getElementById("test-log").innerHTML=results.map(r=>`<div class="test-i
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+if(window.TINY_PLANET_PART1)mergeTinyPlanetPart(window.TINY_PLANET_PART1);
+if(window.TINY_PLANET_PART2)mergeTinyPlanetPart(window.TINY_PLANET_PART2);
 document.querySelectorAll(".tab-btn").forEach(btn=>btn.addEventListener("click",()=>{
 document.querySelectorAll(".tab-btn").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
 document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
@@ -1080,14 +1041,13 @@ if(!lastInterpretation)return;
 try{await navigator.clipboard.writeText(buildFullInterpretationText(lastInterpretation));const b=document.getElementById("btn-copy-interp"),o=b.textContent;b.textContent="Đã sao chép ✓";setTimeout(()=>(b.textContent=o),1500);}catch(_){alert("Vui lòng dùng nút Tải luận giải .TXT.");}
 });
 document.getElementById("btn-export-scripture-template").addEventListener("click",()=>{
-const sample={"4":{"source":"Ghi rõ nguồn dịch đã kiểm chứng","tuanTu":{"han":"...","hv":"...","dich":"...","giaiThich":"..."},"tuanTruyen":{"han":"...","hv":"...","dich":"...","giaiThich":"..."},"daiTuong":{"han":"...","hv":"...","dich":"...","giaiThich":"..."},"lines":{"1":{"haoTu":{"han":"...","hv":"...","dich":"...","giaiThich":"..."},"tieuTuong":{"han":"...","hv":"...","dich":"...","giaiThich":"..."}}}}};
+const sample={"4":{"source":"Ghi rõ nguồn dịch đã kiểm chứng","sub":"Điềm quẻ","tuongDoc":"Tượng quẻ","tuanTu":{"han":"","hv":"...","dich":"...","giaiThich":"..."},"lines":{"1":{"haoTu":{"han":"","hv":"...","dich":"...","giaiThich":"..."}}}}};
 downloadFile("mau-csdl-kinh-van-64-que.json",JSON.stringify(sample,null,2),"application/json;charset=utf-8");
 });
 document.getElementById("input-import-scripture").addEventListener("change",async(e)=>{
 const file=e.target.files[0];if(!file)return;const statusEl=document.getElementById("import-status");
 try{
-const data=JSON.parse(await file.text());let count=0;
-for(const[k,v]of Object.entries(data)){const num=Number(k);if(Number.isInteger(num)&&num>=1&&num<=64&&v&&typeof v==="object"){VERIFIED_SCRIPTURE_DB[num]=v;count++;}}
+const data=JSON.parse(await file.text());const count=mergeTinyPlanetPart(data);
 renderScriptureCoverage();renderReferenceTables(document.getElementById("search-64").value);
 statusEl.innerHTML=`<span style="color:var(--jade);font-weight:600;">Đã nạp thành công kinh văn cho ${count} quẻ từ tệp JSON.</span>`;
 }catch(err){statusEl.innerHTML=`<span style="color:var(--danger);font-weight:600;">Lỗi đọc tệp JSON: ${escapeHtml(err.message)}</span>`;}
